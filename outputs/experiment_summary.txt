@@ -1,0 +1,31 @@
+PPO-DMRGT Phase 1 Experiment Summary
+======================================
+
+Constituents count: 46
+Total dates: 2773
+Features dimension: 16
+Lookback window: 60
+
+Model Hyperparameters:
+ - Embedding Dim: 128
+ - Attention Heads: 8
+ - Layers: 2
+ - Dropout: 0.1
+
+Evaluation Results (Validation Split):
+ - rmse: 0.017774
+ - mae: 0.012848
+ - classification_accuracy: 0.492161
+ - classification_precision: 0.523046
+ - classification_recall: 0.457239
+ - classification_f1: 0.487933
+ - directional_accuracy: 0.515050
+
+Evaluation Results (Test Split):
+ - rmse: 0.018806
+ - mae: 0.013824
+ - classification_accuracy: 0.501463
+ - classification_precision: 0.496291
+ - classification_recall: 0.780382
+ - classification_f1: 0.606728
+ - directional_accuracy: 0.499686

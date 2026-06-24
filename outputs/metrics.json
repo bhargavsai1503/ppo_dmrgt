@@ -1,0 +1,20 @@
+{
+    "val": {
+        "rmse": 0.017773981695175512,
+        "mae": 0.012848434038460255,
+        "classification_accuracy": 0.4921613712374582,
+        "classification_precision": 0.5230456394035247,
+        "classification_recall": 0.45723879123049577,
+        "classification_f1": 0.487933396564443,
+        "directional_accuracy": 0.5150501672240803
+    },
+    "test": {
+        "rmse": 0.01880560093412646,
+        "mae": 0.01382380910217762,
+        "classification_accuracy": 0.5014632107023411,
+        "classification_precision": 0.49629080118694363,
+        "classification_recall": 0.7803817603393425,
+        "classification_f1": 0.6067276774672273,
+        "directional_accuracy": 0.4996864548494983
+    }
+}

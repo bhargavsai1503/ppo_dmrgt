@@ -1,0 +1,20 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# Virtual environment
+.venv/
+venv/
+ENV/
+
+# Data directories (keep metadata configs, ignore raw/processed datasets)
+data/raw/
+data/processed/
+
+# Outputs and trained models
+outputs/best_model.pt
+outputs/*.csv
+outputs/*.log
+outputs/*.png

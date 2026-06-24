@@ -1,0 +1,148 @@
+# PPO-DMRGT Configuration File
+
+data:
+  start_date: "2015-01-01"
+  end_date: null  # Fetch until latest available
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  metadata_dir: "data/metadata"
+  
+  # List of NIFTY 50 Tickers for Yahoo Finance (ending in .NS)
+  tickers:
+    - "RELIANCE.NS"
+    - "HDFCBANK.NS"
+    - "ICICIBANK.NS"
+    - "BHARTIARTL.NS"
+    - "SBIN.NS"
+    - "INFY.NS"
+    - "LICI.NS"
+    - "TCS.NS"
+    - "ITC.NS"
+    - "LT.NS"
+    - "AXISBANK.NS"
+    - "KOTAKBANK.NS"
+    - "HINDUNILVR.NS"
+    - "TATAMOTORS.NS"
+    - "M&M.NS"
+    - "BAJFINANCE.NS"
+    - "NTPC.NS"
+    - "SUNPHARMA.NS"
+    - "POWERGRID.NS"
+    - "TITAN.NS"
+    - "ADANIENT.NS"
+    - "TATASTEEL.NS"
+    - "ULTRACEMCO.NS"
+    - "BAJAJFINSV.NS"
+    - "COALINDIA.NS"
+    - "JSWSTEEL.NS"
+    - "HCLTECH.NS"
+    - "ONGC.NS"
+    - "ADANIPORTS.NS"
+    - "WIPRO.NS"
+    - "NESTLEIND.NS"
+    - "GRASIM.NS"
+    - "ASIANPAINT.NS"
+    - "TECHM.NS"
+    - "SHRIRAMFIN.NS"
+    - "INDUSINDBK.NS"
+    - "HINDALCO.NS"
+    - "CIPLA.NS"
+    - "APOLLOHOSP.NS"
+    - "DRREDDY.NS"
+    - "TATACONSUM.NS"
+    - "SBILIFE.NS"
+    - "BPCL.NS"
+    - "HDFCLIFE.NS"
+    - "BAJAJ-AUTO.NS"
+    - "EICHERMOT.NS"
+    - "DIVISLAB.NS"
+    - "BRITANNIA.NS"
+    - "HEROMOTOCO.NS"
+    - "BEL.NS"
+
+  # Sector classification for the constituents
+  sectors:
+    "RELIANCE.NS": "Energy"
+    "HDFCBANK.NS": "Financial Services"
+    "ICICIBANK.NS": "Financial Services"
+    "BHARTIARTL.NS": "Telecommunication"
+    "SBIN.NS": "Financial Services"
+    "INFY.NS": "Information Technology"
+    "LICI.NS": "Financial Services"
+    "TCS.NS": "Information Technology"
+    "ITC.NS": "FMCG"
+    "LT.NS": "Construction"
+    "AXISBANK.NS": "Financial Services"
+    "KOTAKBANK.NS": "Financial Services"
+    "HINDUNILVR.NS": "FMCG"
+    "TATAMOTORS.NS": "Automobile"
+    "M&M.NS": "Automobile"
+    "BAJFINANCE.NS": "Financial Services"
+    "NTPC.NS": "Power"
+    "SUNPHARMA.NS": "Healthcare"
+    "POWERGRID.NS": "Power"
+    "TITAN.NS": "Consumer Durables"
+    "ADANIENT.NS": "Metals & Mining"
+    "TATASTEEL.NS": "Metals & Mining"
+    "ULTRACEMCO.NS": "Construction Materials"
+    "BAJAJFINSV.NS": "Financial Services"
+    "COALINDIA.NS": "Energy"
+    "JSWSTEEL.NS": "Metals & Mining"
+    "HCLTECH.NS": "Information Technology"
+    "ONGC.NS": "Energy"
+    "ADANIPORTS.NS": "Services"
+    "WIPRO.NS": "Information Technology"
+    "NESTLEIND.NS": "FMCG"
+    "GRASIM.NS": "Construction Materials"
+    "ASIANPAINT.NS": "Consumer Durables"
+    "TECHM.NS": "Information Technology"
+    "SHRIRAMFIN.NS": "Financial Services"
+    "INDUSINDBK.NS": "Financial Services"
+    "HINDALCO.NS": "Metals & Mining"
+    "CIPLA.NS": "Healthcare"
+    "APOLLOHOSP.NS": "Healthcare"
+    "DRREDDY.NS": "Healthcare"
+    "TATACONSUM.NS": "FMCG"
+    "SBILIFE.NS": "Financial Services"
+    "BPCL.NS": "Energy"
+    "HDFCLIFE.NS": "Financial Services"
+    "BAJAJ-AUTO.NS": "Automobile"
+    "EICHERMOT.NS": "Automobile"
+    "DIVISLAB.NS": "Healthcare"
+    "BRITANNIA.NS": "FMCG"
+    "HEROMOTOCO.NS": "Automobile"
+    "BEL.NS": "Capital Goods"
+
+features:
+  lookback_window: 60
+  rolling_corr_window: 60
+  rolling_vol_window: 20
+  rolling_vol_long_window: 60
+  rsi_window: 14
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+  bollinger_window: 20
+  atr_window: 14
+  momentum_window: 10
+
+graph:
+  fusion:
+    alpha: 0.25   # Sector Graph
+    beta: 0.35    # Correlation Graph
+    gamma: 0.20   # Volatility Graph
+    delta: 0.20   # Momentum Graph
+
+model:
+  embed_dim: 128
+  num_heads: 8
+  num_layers: 2
+  dropout: 0.1
+
+training:
+  batch_size: 64
+  learning_rate: 1.0e-4
+  epochs: 100
+  seed: 42
+  split_ratio: [0.7, 0.15, 0.15]  # Train / Val / Test
+  output_dir: "outputs"
